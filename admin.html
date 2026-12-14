@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RLM CARBON | Admin</title>
+<style>
+:root{--bg:#0b0b0c;--card:#151517;--card2:#1c1c1f;--tx:#f2f2f2;--mu:#8e8e93;--ok:#3ddc84;--wa:#f5b942;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Inter,"Helvetica Neue",Arial,sans-serif;line-height:1.45}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;background:#000;position:sticky;top:0;z-index:5}
+header b{letter-spacing:.2em;font-size:14px}header span{color:var(--mu);margin-left:10px;font-size:12px;letter-spacing:.1em}
+button,select,input{font:inherit;color:var(--tx)}
+input,select{background:var(--card2);border:1px solid #2a2a2e;border-radius:8px;padding:11px 12px;width:100%}
+input:focus,select:focus{outline:0;border-color:#fff}
+.btn{background:#fff;color:#000;border:0;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer}.btn:disabled{opacity:.5}
+.btn.g{background:var(--card2);color:var(--tx)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 4vw 80px}
+#login{max-width:380px;margin:12vh auto;padding:0 20px;text-align:center}#login h1{font-size:22px;margin-bottom:6px}#login p{color:var(--mu);margin-bottom:18px;font-size:14px}#login input{margin-bottom:12px;text-align:center}
+#msg{color:#ff6b6b;min-height:20px;font-size:14px;margin-top:10px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}.tabs button{background:var(--card);border:0;border-radius:999px;padding:10px 20px;cursor:pointer;color:var(--mu)}.tabs button.on{background:#fff;color:#000}
+.bar{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;margin-bottom:14px}
+.sum{color:var(--mu);font-size:14px;margin-bottom:16px}.sum b{color:var(--tx)}
+.o{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px}
+.oh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.oh b{font-size:17px;letter-spacing:.04em}.oh small{color:var(--mu)}
+.bd{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--card2)}
+.bd.Shipped{background:#173d2a;color:var(--ok)}.bd.Delivered{background:#14321f;color:#7dffb0}.bd.Ordered{background:#3b3010;color:var(--wa)}.bd.In\ production,.bd.Quality\ check{background:#1d2b44;color:#8db8ff}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:14px;margin-bottom:14px}
+.cols small{display:block;color:var(--mu);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.cols div div{margin-bottom:2px;word-break:break-word}
+.ct{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:10px;align-items:end;padding-top:14px;border-top:1px solid #26262a}
+.ct label{display:block;color:var(--mu);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.ft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mu)}.ft a{color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--mu);font-weight:500;text-align:left;padding:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+td{padding:8px;background:var(--card)}tr td:first-child{border-radius:10px 0 0 10px}tr td:last-child{border-radius:0 10px 10px 0}
+tbody tr{display:table-row}table{border-spacing:0 6px;border-collapse:separate}
+td input[type=number]{max-width:130px}td input[type=checkbox]{width:20px;height:20px}
+.tt{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:12px 22px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s}.tt.on{opacity:1}
+.pf{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}.pf label{display:block;color:var(--mu);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.chk2{display:flex;gap:22px;flex-wrap:wrap;margin:4px 0 14px;font-size:14px}.chk2 label{display:flex;gap:8px;align-items:center}.chk2 input{width:auto}
+.rl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;max-height:220px;overflow:auto;background:var(--card2);border-radius:10px;padding:12px;margin:8px 0 10px}.rl label{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:0}.rl input{width:auto;margin-top:3px}
+.pc{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.pc small{color:var(--mu)}
+@media(max-width:760px){.pf{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.ct{grid-template-columns:1fr 1fr}.ct .btn{grid-column:1/-1}.bar{grid-template-columns:1fr 1fr}.bar input{grid-column:1/-1}}
+.bd.received{background:#3b3010;color:var(--wa)}.bd.confirmed,.bd.processing{background:#1d2b44;color:#8db8ff}.bd.shipped{background:#173d2a;color:var(--ok)}.bd.delivered{background:#14321f;color:#7dffb0}.bd.cancelled,.bd.refunded,.bd.payment_failed,.bd.pending_payment{background:#3a1a1a;color:#ff9b9b}.bd.ppaid{background:#14321f;color:#7dffb0}.bd.ppending,.bd.pfailed,.bd.pexpired,.bd.prefunded{background:#3a1a1a;color:#ff9b9b}
+.eb{display:inline-block;font-size:11px;padding:3px 9px;border-radius:999px;background:var(--card2);margin-right:6px}.eb.sent{color:var(--ok)}.eb.failed{color:#ff6b6b}
+.ct2{margin-top:10px}.ct2 label{display:block;color:var(--mu);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}.hint2{color:var(--mu);font-size:12px;margin:8px 0 0}
+.lk{background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer}.rs{display:flex;gap:8px;margin-top:10px;max-width:420px}.dd{margin-top:12px;padding-top:12px;border-top:1px solid #26262a;font-size:13px}
+.hr{display:flex;gap:10px;align-items:baseline;padding:5px 0;font-size:14px}.okc{color:var(--ok)}.badc{color:#ff6b6b}code{display:block;background:var(--card2);padding:10px;border-radius:8px;font-size:13px;word-break:break-all}
+.fn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 10px}.fn label{display:block;color:var(--mu);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.fn input{width:100%}</style></head><body>
+<header><div><b>RLM CARBON</b><span>ADMIN</span></div><button class="btn g" id="out" style="display:none">Sign out</button></header>
+
+<div id="login"><h1>Owner access</h1><p>Enter your admin key to see and manage orders.</p>
+<input id="key" type="password" placeholder="Admin key" autocomplete="current-password"><button class="btn" id="in" style="width:100%">Sign in</button><div id="msg"></div></div>
+
+<div class="wrap" id="app" style="display:none">
+<div class="tabs"><button class="on" data-t="o">Orders</button><button data-t="p">Products</button><button data-t="m">Promo codes</button><button data-t="s">Settings</button><button data-t="h">Setup check</button></div>
+<div id="tab-o"><div class="bar"><input id="q" placeholder="Search order #, name, email…"><select id="sf"></select><button class="btn g" id="rf">Refresh</button></div>
+<label class="chk2" style="margin-bottom:12px"><input type="checkbox" id="iu"> Also show unpaid / abandoned checkouts</label>
+<div class="sum" id="sum"></div><div id="list"></div></div>
+<div id="tab-p" style="display:none"><p class="sum">Change a price or hide a product here. Unticking Available hides a part from the site while it is out of stock at your manufacturer. Changes show on your site within a few seconds. <b>Reference numbers and names are fixed</b>; to change those, ask Claude.</p>
+<table><thead><tr><th>Ref</th><th>Product</th><th>Default</th><th>Price (CAD)</th><th>Available</th></tr></thead><tbody id="pt"></tbody></table>
+<div class="o" style="margin-top:16px"><b>Supplier availability list (optional)</b><p class="sum" style="font-size:13px;margin:6px 0">Paste one line per part from your manufacturer: reference number, then yes or no (example: <code>002,yes</code> or <code>081,no</code>). This only ticks or unticks the boxes above. Press Save product changes to apply.</p><textarea id="avl" rows="4" style="width:100%" placeholder="002,yes&#10;081,no"></textarea><button class="btn g" id="avb" style="margin-top:8px">Apply list</button></div>
+<div style="margin-top:16px"><button class="btn" id="sv">Save product changes</button></div></div>
+<div id="tab-m" style="display:none"><p class="sum">Create codes customers type at checkout. Everything is checked on the server, so codes can’t be faked.</p>
+<div class="o"><div class="pf">
+<div><label>Code</label><input id="mc" placeholder="SUMMER10" maxlength="20" style="text-transform:uppercase"></div>
+<div><label>Type</label><select id="mt"><option value="percent">Percent off</option><option value="fixed">Fixed amount off (CAD)</option><option value="ship">Free shipping</option></select></div>
+<div id="mvw"><label id="mvl">Percent off (1–95)</label><input id="mv" type="number" step="0.01" min="0"></div>
+<div><label>Minimum order (CAD)</label><input id="mm" type="number" min="0" step="1" placeholder="0 = none"></div>
+<div><label>Starts (optional)</label><input id="ms" type="date"></div>
+<div><label>Expires (optional)</label><input id="me" type="date"></div>
+<div><label>Applies to</label><select id="ms2"><option value="all">All products</option><option value="selected">Selected products only</option></select></div>
+<div><label>Max total uses</label><input id="mx" type="number" min="0" step="1" placeholder="blank = unlimited"></div>
+<div><label>Note (only you see it)</label><input id="mn" maxlength="80"></div></div>
+<div id="mrw" style="display:none"><label style="display:block;color:var(--mu);font-size:11px;letter-spacing:.12em;text-transform:uppercase">Pick the products this code works on</label><div class="rl" id="mrl"></div><p class="sum" style="margin:0 0 10px;font-size:12px">The discount and the minimum order only count these products.</p></div>
+<div class="chk2"><label><input type="checkbox" id="mb"> Can be combined with pack discounts</label><label><input type="checkbox" id="ma" checked> Active</label></div>
+<button class="btn" id="msv">Save code</button> <button class="btn g" id="mrs">Clear form</button></div>
+<div id="ml"></div></div>
+</div>
+<div id="tab-s" style="display:none"><p class="sum">Catalog prices are in <b>CAD</b>. Shipping is priced in USD ($193 standard, $204 express). Customers choose USD or CAD and are charged in that currency.</p>
+<div class="o"><b>Exchange rates</b><div id="rinfo" class="sum" style="margin:8px 0"></div>
+<div class="chk2"><label><input type="radio" name="rm" value="live" checked> Automatic (live rates)</label><label><input type="radio" name="rm" value="manual"> I set the rates myself</label></div>
+<div class="pf"><div><label>1 CAD = ? USD</label><input id="ru" type="number" step="0.0001" min="0.1" max="5"></div><div><label>Currency buffer %</label><input id="rb" type="number" step="0.1" min="0" max="10" placeholder="0"></div></div>
+<p class="sum" style="font-size:12px;margin:0">The buffer adds a small percent to USD prices (not CAD) to cover conversion costs. 0 means none. Right now C$1,000 shows as <span id="rex"></span>.</p></div>
+<div class="o"><b>Best selling (home page)</b><p class="sum" style="font-size:13px;margin:6px 0">Tick up to 12 products. For each car, the home page shows the first 4 that fit it, in reference number order.</p><div class="rl" id="bl"></div></div>
+<button class="btn" id="ssv">Save settings</button></div>
+<div id="tab-h" style="display:none"><p class="sum">Use this to confirm your real accounts are connected. Values of secret keys are never shown.</p><div id="hl"></div><button class="btn g" id="hr2" style="margin-top:12px">Check again</button></div>
+<div class="tt" id="tt"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},K=sessionStorage.getItem("k")||"",D=null,CAT=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(t){var e=$("tt");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2200)}
+function api(a,p){return fetch("/.netlify/functions/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":K},body:JSON.stringify(Object.assign({action:a},p||{}))}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(r.status==401?"401":(d.error||"Error"));return d})})}
+var SL={pending_payment:"Awaiting payment",payment_failed:"Payment failed",expired:"Checkout expired",refunded:"Refunded"},TPL=[["received","Order received"],["confirmed","Order confirmed"],["processing","Processing"],["shipped","Shipped"],["delivered","Delivered"]];
+function lbl(s){return SL[s]||s}
+function login(){K=$("key").value.trim()||K;$("msg").textContent="";$("in").disabled=true;
+ api("list",{includeUnpaid:$("iu").checked}).then(function(d){sessionStorage.setItem("k",K);D=d;d.statuses.forEach(function(x){SL[x.v]=x.l});$("login").style.display="none";$("app").style.display="";$("out").style.display="";
+  $("sf").innerHTML='<option value="">All statuses</option>'+Object.keys(SL).map(function(v){return '<option value="'+v+'">'+SL[v]+'</option>'}).join("");draw()})
+ .catch(function(e){sessionStorage.removeItem("k");$("msg").textContent=e.message=="401"?"That key isn’t right.":"Couldn’t connect: "+e.message}).then(function(){$("in").disabled=false})}
+$("in").onclick=login;$("key").onkeydown=function(e){if(e.key=="Enter")login()};
+$("out").onclick=function(){sessionStorage.removeItem("k");location.reload()};
+function fmtC(n,c){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+(c?" "+c:"")}
+function money(n){return fmtC(n,"CAD")}
+function card(o){var ed=o.paymentStatus=="paid"&&D.statuses.some(function(x){return x.v==o.status}),em={};o.emails.forEach(function(e){em[e.template]=e});
+ var eb=Object.keys(em).filter(function(k){return k!="owner_new_order"}).map(function(k){return '<span class="eb '+em[k].status+'" title="'+esc(em[k].error||em[k].at)+'">'+esc(k)+': '+esc(em[k].status)+'</span>'}).join("");
+ return '<div class="o" data-id="'+esc(o.id)+'"><div class="oh"><div><b>'+esc(o.order)+'</b> <small>'+new Date(o.created*1000).toLocaleString()+(D.live?'':' · TEST MODE')+'</small></div><div><span class="bd p'+esc(o.paymentStatus)+'">'+esc(o.paymentStatus=="paid"?"Paid":o.paymentStatus)+'</span> <span class="bd '+esc(o.status)+'">'+esc(lbl(o.status))+'</span></div></div>'
+ +'<div class="cols"><div><small>Customer</small><div>'+esc(o.name)+'</div><div>'+esc(o.email)+'</div><div>'+esc(o.phone)+'</div></div>'
+ +'<div><small>Ship to</small>'+o.address.map(function(x){return '<div>'+esc(x)+'</div>'}).join("")+(o.notes?'<div style="color:var(--wa)">Customer note: '+esc(o.notes)+'</div>':'')+(o.promo?'<div style="color:var(--ok)">Promo: '+esc(o.promo)+(o.promoAmt?' (−'+fmtC(o.promoAmt,o.currency)+')':'')+'</div>':'')+'</div>'
+ +'<div><small>Parts</small>'+o.items.map(function(x){return '<div>• '+esc(x)+'</div>'}).join("")+'<div style="margin-top:6px;color:var(--mu)">'+esc(o.method)+' ('+esc(o.days)+' days): '+(Number(o.shipAmt)>0?fmtC(o.shipAmt,o.currency):'Free (promo)')+'</div><div><b>Total: '+fmtC(o.amount,o.currency)+'</b></div></div></div>'
+ +(o.shipmentStatus?'<div class="sum" style="margin:0 0 10px">Carrier status: <b>'+esc(o.shipmentStatus)+'</b>'+(o.expectedDelivery?' · expected '+esc(o.expectedDelivery.slice(0,10)):'')+'</div>':'')
+ +'<div class="ct"><div><label>Status</label>'+(ed?'<select class="s">'+D.statuses.map(function(s){return '<option value="'+s.v+'"'+(s.v==o.status?' selected':'')+'>'+esc(s.l)+'</option>'}).join("")+'</select>':'<select class="s" disabled><option>'+esc(lbl(o.status))+'</option></select>')+'</div>'
+ +'<div><label>Carrier</label><select class="c"'+(ed?'':' disabled')+'><option value="">—</option>'+D.carriers.map(function(s){return '<option'+(s==o.carrier?' selected':'')+'>'+s+'</option>'}).join("")+'</select></div>'
+ +'<div><label>Tracking number</label><input class="t"'+(ed?'':' disabled')+' value="'+esc(o.tracking)+'" maxlength="40" placeholder="Required to mark as shipped"></div>'+(ed?'<button class="btn sb">Save</button>':'<span></span>')+'</div>'
+ +(ed?'<div class="fn"><div><label>Supplier cost (CAD)</label><input data-k="supplierCost" type="number" step="0.01" min="0" value="'+esc(o.fin.supplierCost||"")+'"></div><div><label>Supplier shipping (CAD)</label><input data-k="shippingCost" type="number" step="0.01" min="0" value="'+esc(o.fin.shippingCost||"")+'"></div><div><label>Other expenses (CAD)</label><input data-k="otherExpenses" type="number" step="0.01" min="0" value="'+esc(o.fin.otherExpenses||"")+'"></div><div><label>Stripe fee (blank = automatic)</label><input data-k="stripeFee" type="number" step="0.01" min="0" value="'+(o.fin.stripeFeeManual!=null?esc(o.fin.stripeFeeManual):"")+'"></div><div><label>Supplier order ref</label><input data-k="supplierRef" maxlength="60" value="'+esc(o.fin.supplierRef||"")+'"></div></div>':'')+(o.paymentStatus=="paid"||o.paymentStatus=="refunded"?profitLine(o):'')
+ +(ed?'<div class="ct2"><label>Private note (only you see it)</label><input class="n" maxlength="1000" value="'+esc(o.adminNotes)+'"></div><p class="hint2">Changing the status emails the customer (confirmed, processing, shipped with tracking, delivered). Enter the tracking number from your manufacturer, then set the status to Shipped, and later to Delivered.</p>':'')
+ +'<div class="ft"><span>'+eb+'</span><span><button class="lk dt">Details</button> '+(o.paymentIntent?'<a target="_blank" rel="noopener" href="https://dashboard.stripe.com/'+(D.live?'':'test/')+'payments/'+esc(o.paymentIntent)+'">Open in Stripe</a>':'')+'</span></div>'
+ +(o.paymentStatus=="paid"?'<div class="rs"><select class="rt">'+TPL.map(function(t){return '<option value="'+t[0]+'">'+t[1]+'</option>'}).join("")+'</select><button class="btn g rb">Resend this email</button> <button class="btn g rf2">Refund in full</button></div>':'')+'<div class="dd" style="display:none"></div></div>'}
+function profitLine(o){var p=o.profit||{};if(p.revenue==null)return '<p class="sum" style="margin:0 0 10px">Profit shows once Stripe confirms the payment amount in CAD.</p>';return '<p class="sum" style="margin:0 0 10px">Revenue <b>'+money(p.revenue)+'</b> · Supplier + shipping <b>'+money((p.supplier||0)+(p.shipC||0))+'</b> · Gross profit <b>'+money(p.gross)+'</b> · Stripe fee <b>'+money(p.fee)+'</b> · Other <b>'+money(p.other)+'</b> · <b style="color:var(--ok)">Net profit '+money(p.net)+'</b></p>'}
+function draw(){var q=$("q").value.toLowerCase(),sf=$("sf").value,L=D.orders.filter(function(o){return(!sf||o.status==sf)&&(!q||(o.order+" "+o.name+" "+o.email).toLowerCase().indexOf(q)>-1)});
+ var tm={},n=0;D.orders.forEach(function(o){if(o.paymentStatus=="paid"){n++;tm[o.currency||"?"]=(tm[o.currency||"?"]||0)+o.amount}});var tot=Object.keys(tm).map(function(c){return fmtC(tm[c],c)}).join(" + ")||fmtC(0,"CAD");
+ var np=0,hp=false;D.orders.forEach(function(o){if(o.paymentStatus=="paid"&&o.profit&&o.profit.net!=null){np+=o.profit.net;hp=true}});$("sum").innerHTML='<b>'+n+'</b> paid orders · <b>'+tot+'</b> received'+(hp?' · net profit (CAD, after the costs you entered) <b>'+money(np)+'</b>':'')+' · showing '+L.length;
+ if(!L.length){$("list").innerHTML='<p class="sum">No orders yet. Paid orders appear here automatically after Stripe confirms the payment.</p>';return}
+ $("list").innerHTML=L.map(card).join("")}
+$("q").oninput=$("sf").onchange=draw;
+function refresh(){return api("list",{includeUnpaid:$("iu").checked}).then(function(d){D=d;draw()})}
+$("iu").onchange=function(){refresh().catch(function(e){toast(e.message)})};
+$("rf").onclick=function(){refresh().then(function(){toast("Refreshed")}).catch(function(e){toast(e.message)})};
+function finOf(c){var f={};c.querySelectorAll(".fn input").forEach(function(i){f[i.dataset.k]=i.value});return f}
+function mailMsg(m){if(!m)return"";return m.status=="sent"?" · email sent ✓":m.status=="failed"?" · BUT the email failed: "+m.error:m.status=="blocked"?" · "+m.error:""}
+$("list").onclick=function(e){var c=e.target.closest(".o");if(!c)return;var id=c.dataset.id,b=e.target;
+ if(b.classList.contains("sb")){b.disabled=true;b.textContent="Saving…";
+  api("updateOrder",{id:id,status:c.querySelector(".s").value,carrier:c.querySelector(".c").value,tracking:c.querySelector(".t").value,note:c.querySelector(".n").value,fin:finOf(c)}).then(function(d){
+   D.orders=D.orders.map(function(o){return o.id==d.order.id?d.order:o});draw();toast("Saved ✓"+mailMsg(d.email))}).catch(function(er){toast(er.message);b.disabled=false;b.textContent="Save"})}
+ else if(b.classList.contains("rb")){b.disabled=true;api("resend",{id:id,template:c.querySelector(".rt").value}).then(function(d){toast("Email "+d.email.status+(d.email.error?": "+d.email.error:""));return refresh()}).catch(function(er){toast(er.message)}).then(function(){b.disabled=false})}
+ else if(b.classList.contains("rf2")){if(!confirm("Refund this order in full through Stripe? This can't be undone."))return;b.disabled=true;api("refund",{id:id}).then(function(){toast("Refund sent to Stripe. The order updates in a few seconds.");setTimeout(function(){refresh().catch(function(){})},4000)}).catch(function(er){toast(er.message);b.disabled=false})}
+ else if(b.classList.contains("dt")){var dd=c.querySelector(".dd");if(dd.style.display=="none"){dd.style.display="";dd.innerHTML="Loading…";
+  api("detail",{id:id}).then(function(d){dd.innerHTML='<div class="cols"><div><small>History</small>'+d.events.map(function(x){return '<div>'+esc(new Date(x.at).toLocaleString())+' · '+esc(x.message)+'</div>'}).join("")+'</div><div><small>Emails</small>'+(d.order.emails.map(function(x){return '<div>'+esc(x.template)+' · '+esc(x.status)+(x.error?' · '+esc(x.error):'')+'</div>'}).join("")||"None")+'</div><div><small>Carrier updates</small>'+(d.shipment.map(function(x){return '<div>'+esc(x.at?new Date(x.at).toLocaleString():"")+' · '+esc(x.message||"")+(x.location?' · '+esc(x.location):'')+'</div>'}).join("")||"None yet")+'</div></div>'}).catch(function(er){dd.innerHTML=esc(er.message)})}else dd.style.display="none"}};
+function loadHealth(){$("hl").innerHTML="Checking…";api("health").then(function(h){var row=function(n,x){return '<div class="hr"><b class="'+(x.ok?'okc':'badc')+'">'+(x.ok?'✓':'✗')+'</b> <span>'+n+'</span> <small>'+esc(x.note)+'</small></div>'};
+ $("hl").innerHTML='<div class="o"><b>Connections</b>'+row("Orders database",h.supabase)+row("Stripe connection",h.stripeCheck||{ok:false,note:"No answer"})+row("Resend (emails)",h.resend)+'<div class="hr"><b class="okc">•</b> <span>Stripe</span> <small>running in '+esc(h.stripeMode)+' mode</small></div></div>'
+ +'<div class="o"><b>Netlify variables</b>'+Object.keys(h.env).map(function(k){return '<div class="hr"><b class="'+(h.env[k]?'okc':'badc')+'">'+(h.env[k]?'✓':'✗')+'</b> <span>'+k+'</span> <small>'+(h.env[k]?'set':'MISSING')+'</small></div>'}).join("")+'</div>'
+ +'<div class="o"><b>Webhook addresses</b><p class="sum" style="margin:8px 0">Stripe (Developers, Webhooks). Events: checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed, checkout.session.expired, charge.refunded</p><code>'+esc(h.webhooks.stripe)+'</code></div>'}).catch(function(e){$("hl").textContent=e.message})}
+document.querySelector(".tabs").onclick=function(e){var t=e.target.dataset.t;if(!t)return;document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b==e.target)});$("tab-o").style.display=t=="o"?"":"none";$("tab-p").style.display=t=="p"?"":"none";$("tab-m").style.display=t=="m"?"":"none";$("tab-s").style.display=t=="s"?"":"none";$("tab-h").style.display=t=="h"?"":"none";if(t=="p"&&!CAT)loadCat();if(t=="m")loadPromos();if(t=="s")loadSettings();if(t=="h")loadHealth()};
+function loadCat(){api("catalog").then(function(d){CAT=d;$("pt").innerHTML=Object.keys(d.catalog).sort().map(function(r){var c=d.catalog[r],o=d.overrides[r]||{};return '<tr data-r="'+r+'"><td>#'+r+'</td><td>'+esc(c.n)+'</td><td>'+money(c.p)+'</td><td><input type="number" step="0.01" min="1" value="'+(o.p!=null?o.p:c.p)+'"></td><td><input type="checkbox" '+(o.off?'':'checked')+'></td></tr>'}).join("")}).catch(function(e){toast(e.message)})}
+$("sv").onclick=function(){var ov={};document.querySelectorAll("#pt tr").forEach(function(tr){var r=tr.dataset.r,p=parseFloat(tr.querySelector("input[type=number]").value),on=tr.querySelector("input[type=checkbox]").checked,x={};if(!(p>0)){return}if(Math.abs(p-CAT.catalog[r].p)>0.001)x.p=p;if(!on)x.off=true;if(Object.keys(x).length)ov[r]=x});
+ this.disabled=true;var b=this;api("saveCatalog",{overrides:ov}).then(function(){toast("Products saved ✓")}).catch(function(e){toast(e.message)}).then(function(){b.disabled=false})};
+$("avb").onclick=function(){var n=0;$("avl").value.split(/\n/).forEach(function(l){var m=l.trim().replace(/^#/,"").split(/[,;\t ]+/);if(m.length<2)return;var tr=document.querySelector('#pt tr[data-r="'+m[0].padStart(3,"0")+'"]');if(!tr)return;tr.querySelector("input[type=checkbox]").checked=/^(y|yes|1|true|in|available)/i.test(m[1]);n++});toast(n+" parts updated. Press Save product changes.")};
+var ST=null;
+function loadSettings(){api("settings").then(function(d){ST=d;var s=d.settings,e=d.effective,src={live:"live rates (updated automatically)",manual:"your own rates",saved:"your saved rates (live rates unavailable)",default:"approximate backup rates (live rates unavailable)"}[e.source];
+ $("rinfo").textContent="Right now using "+src+": 1 CAD = "+e.base.USD.toFixed(4)+" USD.";
+ document.querySelector('input[name=rm][value='+s.mode+']').checked=true;$("ru").value=s.usd||e.base.USD.toFixed(4);$("rb").value=s.margin||"";
+ $("rex").textContent=fmtC(1000*e.fx.USD,"USD");
+ $("bl").innerHTML=Object.keys(d.catalog).sort().map(function(r){return '<label><input type="checkbox" data-r="'+r+'"'+(s.best.indexOf(r)>-1?' checked':'')+'> #'+r+' '+esc(d.catalog[r].n)+'</label>'}).join("")}).catch(function(e){toast(e.message)})}
+$("ssv").onclick=function(){var b=this,best=[].slice.call($("bl").querySelectorAll("input:checked")).map(function(i){return i.dataset.r});b.disabled=true;
+ api("saveSettings",{mode:document.querySelector("input[name=rm]:checked").value,usd:$("ru").value,margin:$("rb").value,best:best}).then(function(){toast("Settings saved ✓");loadSettings()}).catch(function(e){toast(e.message)}).then(function(){b.disabled=false})};
+$("hr2").onclick=loadHealth;
+var PRS=[];
+function pdesc(p){var t=[p.type=="percent"?p.value+"% off":p.type=="fixed"?"$"+Number(p.value).toFixed(2)+" CAD off":"Free shipping"];if(p.min)t.push("min order $"+p.min+" CAD");if(p.start)t.push("from "+p.start);if(p.end)t.push("until "+p.end);t.push(p.combine?"stacks with packs":"not with packs");t.push(p.refs&&p.refs.length?"only "+p.refs.length+" selected product"+(p.refs.length>1?"s":"")+" ("+p.refs.map(function(r){return "#"+r}).join(", ")+")":"all products");return t.join(" · ")}
+function loadPromos(){api("promos").then(function(d){PRS=d.promos;drawPromos()}).catch(function(e){toast(e.message)})}
+function drawPromos(){$("ml").innerHTML=PRS.length?PRS.map(function(p){return '<div class="o" data-c="'+esc(p.code)+'"><div class="pc"><div><b style="font-size:17px;letter-spacing:.06em">'+esc(p.code)+'</b> <span class="bd '+(p.active?'Shipped':'Ordered')+'">'+(p.active?'Active':'Off')+'</span><div style="margin-top:6px;font-size:14px">'+esc(pdesc(p))+'</div><small>Used '+p.uses+(p.max?' / '+p.max:'')+(p.uses==1&&!p.max?' time':' times')+(p.note?' · '+esc(p.note):'')+'</small></div><div><button class="btn g pe">Edit</button> <button class="btn g pt">'+(p.active?'Turn off':'Turn on')+'</button> <button class="btn g pd">Delete</button></div></div></div>'}).join(""):'<p class="sum">No promo codes yet. Create your first one above.</p>'}
+function mtype(){var t=$("mt").value;$("mvw").style.display=t=="ship"?"none":"";$("mvl").textContent=t=="percent"?"Percent off (1–95)":"Amount off (CAD)"}
+$("mt").onchange=mtype;
+function ensureCat(){return CAT?Promise.resolve():api("catalog").then(function(d){CAT=d})}
+function curRefs(){return [].slice.call($("mrl").querySelectorAll("input:checked")).map(function(i){return i.dataset.r})}
+function drawRefs(sel){$("mrl").innerHTML=Object.keys(CAT.catalog).sort().map(function(r){return '<label><input type="checkbox" data-r="'+r+'"'+(sel.indexOf(r)>-1?' checked':'')+'> #'+r+' '+esc(CAT.catalog[r].n)+'</label>'}).join("")}
+function mscope(sel){var on=$("ms2").value=="selected";$("mrw").style.display=on?"":"none";if(on)ensureCat().then(function(){drawRefs(sel||curRefs())}).catch(function(e){toast(e.message)})}
+$("ms2").onchange=function(){mscope()};
+function mclear(){["mc","mv","mm","ms","me","mx","mn"].forEach(function(i){$(i).value=""});$("ms2").value="all";$("mrw").style.display="none";$("mrl").innerHTML="";$("mt").value="percent";$("mb").checked=false;$("ma").checked=true;$("mc").disabled=false;mtype()}
+$("mrs").onclick=mclear;
+function msave(p){return api("savePromo",p).then(function(){return api("promos")}).then(function(d){PRS=d.promos;drawPromos()})}
+$("msv").onclick=function(){var b=this;b.disabled=true;msave({code:$("mc").value,type:$("mt").value,value:$("mv").value,min:$("mm").value,start:$("ms").value,end:$("me").value,max:$("mx").value,scope:$("ms2").value,refs:curRefs(),combine:$("mb").checked,active:$("ma").checked,note:$("mn").value}).then(function(){toast("Code saved ✓");mclear()}).catch(function(e){toast(e.message)}).then(function(){b.disabled=false})};
+$("ml").onclick=function(e){var c=e.target.closest(".o");if(!c)return;var p=PRS.filter(function(x){return x.code==c.dataset.c})[0];if(!p)return;
+ if(e.target.classList.contains("pe")){$("mc").value=p.code;$("mc").disabled=true;$("mt").value=p.type;mtype();$("mv").value=p.value||"";$("mm").value=p.min||"";$("ms").value=p.start||"";$("me").value=p.end||"";$("mx").value=p.max||"";$("mn").value=p.note||"";$("mb").checked=!!p.combine;$("ma").checked=p.active;$("ms2").value=p.refs&&p.refs.length?"selected":"all";mscope(p.refs||[]);window.scrollTo(0,0)}
+ if(e.target.classList.contains("pt"))msave(Object.assign({},p,{active:!p.active,scope:p.refs&&p.refs.length?"selected":"all"})).then(function(){toast(p.active?"Turned off":"Turned on")}).catch(function(er){toast(er.message)});
+ if(e.target.classList.contains("pd")&&confirm("Delete the code "+p.code+"?"))api("deletePromo",{code:p.code}).then(function(){PRS=PRS.filter(function(x){return x.code!=p.code});drawPromos();toast("Deleted")}).catch(function(er){toast(er.message)})};
+mtype();
+if(K){$("key").value=K;login()}
+</script></body></html>

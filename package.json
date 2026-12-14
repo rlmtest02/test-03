@@ -1,0 +1,9 @@
+{
+  "name": "rlm-carbon",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "~8.2.0",
+    "stripe": "^17.5.0"
+  }
+}
